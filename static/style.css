@@ -1,0 +1,125 @@
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.total-pending-completed{
+    
+    width: 1200px;
+    height: 200px;
+    position: relative;
+    top: 30px;
+    left: 100px;
+    align-content: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+}
+
+.task-count{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    background-color: white;
+    box-shadow: 1px 1px 10px 1px rgb(184, 177, 177);
+    width: 250px;
+    height: 150px;
+    border-radius: 20px;
+}
+
+.task-count>h2{
+    color: green;
+}
+
+.task-count>h3{
+    font-size: xx-large;
+    font-weight: bold;
+}
+
+.task-content{
+    height: 1000px;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    position: relative;
+    left: 450px;
+    top: 50px;
+}
+
+#add-task{
+    background-color: aliceblue;
+    width: 500px;
+    height: 100px;
+    align-content: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 10px;
+}
+form #task-content{
+    width: 300px;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid black;
+    padding-left: 10px;
+}
+form #add-task-btn{
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid green;
+    background-color: green;
+    color: white;
+}
+
+.display-all-task{
+    width: 450px;
+    height: 60px;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 2px 2px 10px 1px rgb(139, 132, 132);
+    border-radius: 10px;
+}
+
+p{
+    width: 300px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    align-content: center;
+    text-align: center;
+}
+
+.display-all-task a>#delete-task{
+    width: 100px;
+    height: 30px;
+    background-color: orangered;
+    color: white;
+    font-weight: 500;
+    border-radius: 5px;
+    border: 1px solid red;
+    
+}
+
+.display-all-task a>#delete-task:hover{
+    background-color: red;
+    border: 1px solid black;
+}
+
+.completed{
+    text-decoration: line-through !important;
+    color: green;
+}
