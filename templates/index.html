@@ -8,40 +8,64 @@
     <link rel="stylesheet" href="{% static './style.css' %}">
 </head>
 <body>
-    <div class="total-pending-completed">
-        <div class="task-count">
-            <h2>Total Tasks</h2>
-            <h3>{{ totaltask }}</h3>
+    <div id="to-do-fullpage">
+        <div id="about-project">
+            <div id="app-title-steps">
+                <h6 class="app-title">To-Do-App</h6>
+                <p class="todo-steps">Plan | Task | Achieve</p>
+            </div>
+            <img src="{% static 'images/todo-goal.png' %}" alt="Todo Goal" class="goal-image">
+            <h2 class="goal-theme">Small steps.. <br> Big changes!</h2>
         </div>
-        <div class="task-count">
-            <h2>Completed Tasks</h2>
-            <h3>{{ completedtask }}</h3>
+        <div id="task-logics">
+            <div class="total-pending-completed">
+                <div class="task-count" id="total-tasks">
+                    <div class="total-task-image">
+                        <img src="{% static 'images/total-task-image.png' %}" alt="" width="100px" height="100px">
+                    </div>
+                    <div class="total-task-count">
+                        <h2>Total Tasks <br> {{ totaltask }}</h2>
+                    </div>
+                </div>
+                <div class="task-count" id="completed-tasks">
+                    <div class="total-task-image">
+                        <img src="{% static 'images/todo-completed.png' %}" alt="" width="100px" height="100px">
+                    </div>
+                    <div class="total-task-count">
+                        <h2>Completed Tasks <br> {{ completedtask }}</h2>
+                    </div>
+                </div>
+                <div class="task-count" id="pending-tasks">
+                    <div class="total-task-image">
+                        <img src="{% static 'images/todo-pending.png' %}" alt="" width="120px" height="100px">
+                    </div>
+                    <div class="total-task-count">
+                        <h2>Pending Tasks <br> {{ pendingtask }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="task-contents">
+                <form action="newtaskadded" method="POST" id="add-task">
+                    {% csrf_token %}
+                    <input type="text" placeholder="Enter your task here.." name="Enter task" id="task-content">
+                    <input type="submit" value="Add Task" id="add-task-btn">
+                </form>
+                {%  for task in NewTask %}
+                <div class="display-all-task">
+                    <form action="{% url 'completed_task' task.id %}" method="POST">
+                        {% csrf_token %}
+                        <input type="checkbox" {% if task.IS_COMPLETED %} checked {% endif %} onchange="this.form.submit()" id="checkbox-task">
+                    </form>
+                    <span class="{% if task.IS_COMPLETED %} completed {% endif %}">
+                        {{ task.task }}
+                    </span>
+                    
+                    <p>{{ task.TASK_NAME }}</p>
+                    <a href="{% url 'delete_task' task.id %}"><button id="delete-task">Delete Task</button></a>
+                </div>
+                {% endfor %}
+            </div>
         </div>
-        <div class="task-count">
-            <h2>Pending Tasks</h2>
-            <h3>{{ pendingtask }}</h3>
-        </div>
-    </div>
-    <div class="task-content">
-        <form action="newtaskadded" method="POST" id="add-task">
-            {% csrf_token %}
-            <input type="text" placeholder="Enter your task here.." name="Enter task" id="task-content">
-            <input type="submit" value="Add Task" id="add-task-btn">
-        </form>
-        {%  for task in NewTask %}
-        <div class="display-all-task">
-            <form action="{% url 'completed_task' task.id %}" method="POST">
-                {% csrf_token %}
-                <input type="checkbox" {% if task.IS_COMPLETED %} checked {% endif %} onchange="this.form.submit()">
-            </form>
-            <span class="{% if task.IS_COMPLETED %} completed {% endif %}">
-                {{ task.task }}
-            </span>
-            
-            <p>{{ task.TASK_NAME }}</p>
-            <a href="{% url 'delete_task' task.id %}"><button id="delete-task">Delete Task</button></a>
-        </div>
-        {% endfor %}
     </div>
 </body>
 </html>

@@ -3,12 +3,67 @@ body{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    overflow-x: hidden;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(2, 16, 41);
 }
+
+#to-do-fullpage{
+    
+    display: flex;
+    flex-direction: row;
+}
+
+#about-project{
+    background: linear-gradient(to bottom, rgb(2, 16, 80),rgb(25, 33, 73));
+    width: 220px;
+    height: 100vh;
+}
+#about-project #app-title-steps{
+    display: flex;
+    flex-direction: column;
+    
+}
+#about-project .app-title{
+    text-align: center;
+    font-size: larger;
+    font-weight: 800;
+    color: white;
+    position: relative;
+    top: 50px;
+}
+#about-project .todo-steps{
+    text-align: center;
+    width: 200px;
+    font-weight: 200;
+    color: white;
+}
+
+#about-project .goal-image{
+    width: 180px;
+    position: relative;
+    top: 100px;
+}
+#about-project .goal-theme{
+    text-align: center;
+    color: white;
+    font-size: larger;
+    position: relative;
+    top: 80px;
+}
+
+
+#task-logics{
+    
+    width: 1200px;
+    display: flex;
+    flex-direction: column;
+}
+
 
 .total-pending-completed{
     
-    width: 1200px;
+    width: 1000px;
     height: 200px;
     position: relative;
     top: 30px;
@@ -23,17 +78,19 @@ body{
 
 .task-count{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-around;
-    background-color: white;
-    box-shadow: 1px 1px 10px 1px rgb(184, 177, 177);
-    width: 250px;
+    align-items: center;
+    box-shadow: 1px 1px 10px 1px rgb(22, 30, 44);
+    width: 310px;
     height: 150px;
     border-radius: 20px;
+    
+    color: white;
 }
 
 .task-count>h2{
-    color: green;
+    color: white;
 }
 
 .task-count>h3{
@@ -41,60 +98,80 @@ body{
     font-weight: bold;
 }
 
-.task-content{
-    height: 1000px;
-    width: 500px;
+#total-tasks{
+    background-color: rgb(51, 51, 167);
+}
+#completed-tasks{
+    background-color: rgb(26, 116, 26);
+}
+#pending-tasks{
+    background-color: orange;
+}
+
+.task-contents{
+    
+    width: 1000px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    align-items: center;
+    justify-content: space-evenly;
     position: relative;
-    left: 450px;
     top: 50px;
+    left: 100px;
 }
 
 #add-task{
-    background-color: aliceblue;
-    width: 500px;
+    background-color: rgb(2, 16, 41);
+    box-shadow: 1px 1px 10px 2px blueviolet;
+    width: 1000px;
     height: 100px;
     align-content: center;
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: space-evenly;
     align-items: center;
     border-radius: 10px;
+    
 }
 form #task-content{
-    width: 300px;
+    background-color: rgb(3, 10, 22);
+    width: 700px;
     height: 50px;
     border-radius: 10px;
-    border: 1px solid black;
+    border: 1px solid rgb(94, 92, 97);
     padding-left: 10px;
 }
 form #add-task-btn{
-    width: 100px;
+    width: 150px;
     height: 40px;
     border-radius: 10px;
-    border: 2px solid green;
-    background-color: green;
+    border: 1px solid rgb(51, 51, 167);
+    background-color: rgb(73, 73, 190);
     color: white;
 }
 
 .display-all-task{
-    width: 450px;
+    width: 1000px;
     height: 60px;
-    background-color: white;
+    background-color: rgb(3, 10, 22);
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
     flex-wrap: wrap;
     align-items: center;
-    box-shadow: 2px 2px 10px 1px rgb(139, 132, 132);
+    box-shadow: 1px 1px 5px 1px rgb(87, 84, 84);
     border-radius: 10px;
 }
 
+#checkbox-task{
+    background-color: black;
+    width: 50px;
+    height: 20px;
+}
+
 p{
-    width: 300px;
+    color: white;
+    width: 500px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -104,9 +181,9 @@ p{
 }
 
 .display-all-task a>#delete-task{
-    width: 100px;
-    height: 30px;
-    background-color: orangered;
+    width: 120px;
+    height: 35px;
+    background-color: red;
     color: white;
     font-weight: 500;
     border-radius: 5px;
